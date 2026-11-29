@@ -3,6 +3,8 @@ import { flushSync } from "react-dom";
 import {
   CalendarIcon,
   CaretDownIcon,
+  MinusIcon,
+  PlusIcon,
   PrinterIcon,
   XIcon,
 } from "@phosphor-icons/react";
@@ -141,7 +143,7 @@ export function SessionHistorySection({
                   </Button>
                 }
               />
-              <PopoverContent className="w-auto p-0" align="start">
+              <PopoverContent className="w-auto max-w-[calc(100vw-2rem)] p-0" align="start">
                 <Calendar
                   mode="single"
                   selected={filterDate}
@@ -198,22 +200,15 @@ export function SessionHistorySection({
                     className="flex min-w-0 flex-1 cursor-pointer flex-col gap-2 text-left sm:flex-row sm:items-center sm:justify-between"
                   >
                     <div className="flex items-center gap-2">
-                      <CaretDownIcon
-                        className={`size-4 shrink-0 text-muted-foreground transition-transform ${
-                          isOpen ? "rotate-180" : ""
-                        }`}
-                      />
+                      {isOpen ? <MinusIcon size={8} /> : <PlusIcon size={8} />}
                       <div className="flex flex-col">
-                        <span className="text-sm font-bold sm:text-base">
+                        <span className="text-2xl font-bold sm:text-base">
                           {formattedDate}
-                        </span>
-                        <span className="text-xs text-muted-foreground">
-                          Saved {format(new Date(session.savedAt), "PPp")}
                         </span>
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-1.5 pl-6 sm:pl-0">
+                    <div className="flex flex-wrap items-center gap-1.5">
                       <Badge variant="secondary">
                         {orderedSongs.length} song
                         {orderedSongs.length === 1 ? "" : "s"}
