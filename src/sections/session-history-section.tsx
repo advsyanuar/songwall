@@ -2,7 +2,6 @@ import { useState } from "react";
 import { flushSync } from "react-dom";
 import {
   CalendarIcon,
-  CaretDownIcon,
   MinusIcon,
   PlusIcon,
   PrinterIcon,
