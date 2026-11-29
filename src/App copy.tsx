@@ -21,7 +21,6 @@ import { useSessionHistory } from "./hooks/useSessionHistory";
 import { useTracklist } from "./hooks/useTracklist";
 import { AddSongsPage } from "./pages/add-songs-page";
 import { SessionHistorySection } from "./sections/session-history-section";
-import TracklistSection from "./sections/tracklist-section";
 import NewSection from "./sections/new-section";
 
 function formatDate(date: Date | undefined) {
