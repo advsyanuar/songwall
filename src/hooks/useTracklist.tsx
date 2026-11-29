@@ -118,6 +118,18 @@ export const useTracklist = () => {
     onSuccess: invalidateTracklist,
   });
 
+  const clearTracklistMutation = useMutation({
+    mutationFn: async () => {
+      const { error } = await supabase
+        .from("tracklist")
+        .delete()
+        .neq("id", 0);
+
+      if (error) throw error;
+    },
+    onSuccess: invalidateTracklist,
+  });
+
   const updateSongMutation = useMutation({
     mutationFn: async ({ id, updates }: UpdateSongPayload) => {
       const { data, error } = await supabase
@@ -213,6 +225,9 @@ export const useTracklist = () => {
     removeSong: removeSongMutation.mutate,
     removeSongAsync: removeSongMutation.mutateAsync,
     isRemoving: removeSongMutation.isPending,
+    clearTracklist: clearTracklistMutation.mutate,
+    clearTracklistAsync: clearTracklistMutation.mutateAsync,
+    isClearing: clearTracklistMutation.isPending,
     updateSong: updateSongMutation.mutate,
     updateSongAsync: updateSongMutation.mutateAsync,
     isUpdating: updateSongMutation.isPending,
@@ -223,6 +238,7 @@ export const useTracklist = () => {
       addSongMutation.isPending ||
       addSongsMutation.isPending ||
       removeSongMutation.isPending ||
+      clearTracklistMutation.isPending ||
       updateSongMutation.isPending ||
       reorderSongsMutation.isPending,
   };

@@ -93,7 +93,7 @@ export function AddSongsPage() {
   };
 
   return (
-    <div className="mx-auto min-h-screen max-w-2xl p-4 sm:p-6 md:p-8">
+    <div className="mx-auto max-w-2xl p-3 sm:p-6 md:p-8">
       <div className="mb-6 flex items-center gap-3">
         <Button
           type="button"
@@ -110,7 +110,7 @@ export function AddSongsPage() {
         {rows.map((row, index) => (
           <div
             key={row.key}
-            className="flex flex-col gap-3 border p-3 sm:flex-row sm:items-center"
+            className="flex min-w-0 flex-col gap-3 border p-3 sm:flex-row sm:items-center"
           >
             <span className="text-xs font-semibold text-muted-foreground sm:w-6">
               #{index + 1}
@@ -118,19 +118,19 @@ export function AddSongsPage() {
             <Input
               value={row.title}
               placeholder="Input song name..."
-              className="flex-1"
+              className="min-w-0 flex-1"
               onChange={(e) => updateRow(row.key, { title: e.target.value })}
             />
             <ArtistAutocomplete
               value={row.artist}
               onChange={(artist) => updateRow(row.key, { artist })}
-              className="w-full sm:w-52"
+              className="w-full min-w-0 sm:w-48 lg:w-52"
             />
             <Button
               type="button"
               variant="destructive"
               size="icon-sm"
-              className="self-end sm:self-auto"
+              className="shrink-0 self-end sm:self-auto"
               disabled={rows.length === 1}
               aria-label={`Remove row ${index + 1}`}
               onClick={() => removeRow(row.key)}
