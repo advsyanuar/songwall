@@ -21,7 +21,7 @@ const SongItemSortable = ({
   const { ref, handleRef, isDragging } = useSortable({ id, index });
 
   return (
-    <div ref={ref} className={`${isDragging ? 'opacity-60' : ''} flex w-full min-w-0 flex-wrap items-center justify-between gap-2 uppercase`}>
+    <div ref={ref} className={`${isDragging ? 'opacity-60' : ''} flex w-full min-w-0 flex-wrap items-center justify-between gap-2 py-1 uppercase`}>
       <div className='flex min-w-0 flex-1 items-center gap-2 sm:gap-4'>
         <button
           ref={handleRef}

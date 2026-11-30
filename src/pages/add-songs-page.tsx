@@ -6,11 +6,14 @@ import {
   PlusCircleIcon,
   TrashIcon,
 } from "@phosphor-icons/react";
-import { ArtistAutocomplete } from "../components/artist-autocomplete";
 import { Button } from "../components/ui/button";
-import { Input } from "../components/ui/input";
 import { lookupGeniusSong } from "../hooks/useGeniusSearch";
 import { useTracklist } from "../hooks/useTracklist";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "../components/ui/input-group";
+import { Badge } from "../components/ui/badge";
+import { bands, type Band } from "../constants/bands";
+import { Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList } from "../components/ui/combobox";
+import { ScrollArea } from "../components/ui/scroll-area";
 
 type SongRowDraft = {
   key: number;
@@ -93,7 +96,7 @@ export function AddSongsPage() {
   };
 
   return (
-    <div className="mx-auto max-w-2xl p-3 sm:p-6 md:p-8">
+    <div className="mx-auto max-w-2xl p-3 sm:p-6 md:p-8 relative">
       <div className="mb-6 flex items-center gap-3">
         <Button
           type="button"
@@ -105,52 +108,58 @@ export function AddSongsPage() {
         </Button>
         <h1 className="text-lg font-bold tracking-tight">Add Songs</h1>
       </div>
-
-      <div className="flex flex-col gap-3">
-        {rows.map((row, index) => (
-          <div
-            key={row.key}
-            className="flex min-w-0 flex-col gap-3 border p-3 sm:flex-row sm:items-center"
-          >
-            <span className="text-xs font-semibold text-muted-foreground sm:w-6">
-              #{index + 1}
-            </span>
-            <Input
-              value={row.title}
-              placeholder="Input song name..."
-              className="min-w-0 flex-1"
-              onChange={(e) => updateRow(row.key, { title: e.target.value })}
-            />
-            <ArtistAutocomplete
-              value={row.artist}
-              onChange={(artist) => updateRow(row.key, { artist })}
-              className="w-full min-w-0 sm:w-48 lg:w-52"
-            />
-            <Button
-              type="button"
-              variant="destructive"
-              size="icon-sm"
-              className="shrink-0 self-end sm:self-auto"
-              disabled={rows.length === 1}
-              aria-label={`Remove row ${index + 1}`}
-              onClick={() => removeRow(row.key)}
+      
+      <ScrollArea className="min-h-[80vh] flex flex-col gap-3 overflow-hidden scrollbar-none">
+          {rows.map((row, index) => (
+            
+            <div
+              key={row.key}
+              className="flex items-center gap-1.5"
             >
-              <TrashIcon />
-            </Button>
-          </div>
-        ))}
-      </div>
-
+                <InputGroup className="h-full">
+                  <InputGroupAddon align="inline-start"><Badge variant="default">{index + 1}</Badge></InputGroupAddon>
+                  <InputGroupInput placeholder="Song title..." className="text-sm" value={row.title} onChange={(e) => updateRow(row.key, { title: e.target.value })}/>
+                  <InputGroupAddon align="inline-end">
+                    <Combobox items={bands} value={row.artist} onValueChange={(value) => updateRow(row.key, { artist: value })}>
+                      <ComboboxInput placeholder="Band" size={8} className="text-xs" />
+                      <ComboboxContent>
+                        <ComboboxEmpty>No items found.</ComboboxEmpty>
+                        <ComboboxList>
+                          {(item: Band) => (
+                            <ComboboxItem key={item.value} className="text-xs" value={item.label}>
+                              {item.label}
+                            </ComboboxItem>
+                          )}
+                        </ComboboxList>
+                      </ComboboxContent>
+                    </Combobox>
+                  </InputGroupAddon>
+                </InputGroup>
+                <Button
+                  type="button"
+                  variant="destructive"
+                  size="icon-sm"
+                  className="shrink-0 self-end sm:self-auto"
+                  disabled={rows.length === 1}
+                  aria-label={`Remove row ${index + 1}`}
+                  onClick={() => removeRow(row.key)}
+                >
+                  <TrashIcon />
+                </Button>
+              </div>
+          ))}
+      </ScrollArea>
+      
       {submitError && (
         <p className="mt-3 text-sm text-destructive">{submitError}</p>
       )}
 
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="absolute w-full bottom-0 left-0 right-0 flex gap-3 sm:flex-row sm:items-center sm:justify-between">
         <Button
           type="button"
           variant="outline"
           size="sm"
-          className="w-full sm:w-auto"
+          className=" sm:w-auto"
           onClick={addRow}
         >
           <PlusCircleIcon /> Add Another Row
@@ -160,7 +169,7 @@ export function AddSongsPage() {
           type="button"
           variant="default"
           size="sm"
-          className="w-full sm:w-auto"
+          className="sm:w-auto"
           disabled={validRows.length === 0 || isSubmitting}
           onClick={() => void handleSaveAll()}
         >
