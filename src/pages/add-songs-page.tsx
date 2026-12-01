@@ -120,7 +120,7 @@ export function AddSongsPage() {
                   <InputGroupAddon align="inline-start"><Badge variant="default">{index + 1}</Badge></InputGroupAddon>
                   <InputGroupInput placeholder="Song title..." className="text-sm" value={row.title} onChange={(e) => updateRow(row.key, { title: e.target.value })}/>
                   <InputGroupAddon align="inline-end">
-                    <Combobox items={bands} value={row.artist} onValueChange={(value) => updateRow(row.key, { artist: value })}>
+                    <Combobox items={bands} value={row.artist} onValueChange={(value) => updateRow(row.key, { artist: value || "Unknown" })}>
                       <ComboboxInput placeholder="Band" size={8} className="text-xs" />
                       <ComboboxContent>
                         <ComboboxEmpty>No items found.</ComboboxEmpty>
