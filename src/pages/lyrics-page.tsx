@@ -57,7 +57,7 @@ export function LyricsPage() {
   const lyricsUrl = initialUrl || fetchedUrl || "";
 
   return (
-    <div className="mx-auto flex min-h-screen max-w-5xl flex-col p-4 sm:p-6 md:p-8">
+    <div className="mx-auto flex min-h-full max-w-5xl flex-col p-3 sm:p-6 md:p-8">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
           <Button
@@ -108,7 +108,7 @@ export function LyricsPage() {
         <iframe
           src={lyricsUrl}
           title={`${title} - ${artist} lyrics`}
-          className="h-[calc(100vh-9rem)] w-full flex-1 border bg-white"
+          className="min-h-[60svh] w-full flex-1 border bg-background"
           sandbox="allow-scripts allow-same-origin allow-popups"
         />
       ) : null}
